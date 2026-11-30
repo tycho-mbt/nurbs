@@ -1,5 +1,7 @@
 # Tycho NURBS (`laplaceliu/tycho_nurbs`)
 
+> Part of the [Tycho](https://github.com/tycho-mbt/tycho) graphics stack — mounted there as the `nurbs/` submodule.
+
 Zero-dependency, pure-MoonBit B-spline / NURBS kernel. Built on the
 **unconstrained design** (see `roadmap/nurbs-design-comparison.md` in the
 meta-repo), not the ADR-004 organization-constrained variant.
@@ -42,7 +44,7 @@ Implemented and tested (90 tests, green on `native` / `wasm` / `js`):
 - **Tessellation** (`tessellate.mbt`): neutral Double-precision `Tessellation`
   output, uniform (`tessellate`) and crack-free curvature-adaptive
   (`tessellate_adaptive`) modes, CCW winding, analytic normals. The optional
-  [`tycho_nurbs_mesh`](../nurbs_mesh/README.md) adapter converts it to `MeshData`.
+  [`tycho_nurbs_mesh`](https://github.com/tycho-mbt/nurbs_mesh) adapter converts it to `MeshData`.
 - **BFGS minimizer** (`minimize.mbt`, private): verb `Minimizer.hx` port (Armijo
   line search + inverse-Hessian update) with a numerical-gradient fallback.
 - **Closest-point projection** (`closest.mbt`): curve / surface
@@ -87,10 +89,10 @@ fitting/interpolation, trimmed-surface tessellation wiring CDT to the mesh adapt
 
 ## Examples
 
-- [`examples/nurbs/cad`](../examples/nurbs/cad/README.md) — headless end-to-end
+- [`examples/nurbs/cad`](https://github.com/tycho-mbt/examples/tree/main/nurbs/cad) — headless end-to-end
   CAD validation of the kernel and mesh adapter
   (`moon run --target native examples/nurbs/cad`).
-- [`examples/nurbs/surfaces`](../examples/nurbs/surfaces/README.md) — a rendered
+- [`examples/nurbs/surfaces`](https://github.com/tycho-mbt/examples/tree/main/nurbs/surfaces) — a rendered
   NURBS CAD gallery (extrude / revolve / sweep / loft) with an interactive
   `OrbitCamera` (`moon run --target native examples/nurbs/surfaces -- --window`).
 
@@ -145,7 +147,7 @@ nurbs/
 moon check -p nurbs
 moon test  -p nurbs --target wasm    # pure MoonBit, no C toolchain needed
 moon test  -p nurbs --target js
-moon test  -p nurbs --target native  # needs a C99 cc (see ../setup-linux.sh / .toolchain)
+moon test  -p nurbs --target native  # needs a C99 cc (meta-repo setup-unix.sh / .toolchain)
 ```
 
 ## License
